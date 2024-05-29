@@ -17,7 +17,7 @@ Main features:
 - [Project presentation](https://github.com/fpmi-tp2024/tpmp-gpd-lab10-hryakopluxi/wiki/Project-presentation)
 
 ### GitHub Repository
-- [GitHub Pages](https://github.com/fpmi-tp2024/tpmp-gpd-lab10-hryakopluxi/)
+- [GitHub Pages](https://fpmi-tp2024.github.io/tpmp-gpd-lab10-hryakopluxi/)
 
 ### Authors
 - [Stanislau Senkevich](https://github.com/Stanislau-Senkevich)
