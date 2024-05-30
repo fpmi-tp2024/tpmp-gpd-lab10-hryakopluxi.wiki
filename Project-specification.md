@@ -36,38 +36,4 @@ sequenceDiagram
 ```
 
 ## Activity Diagram
-```mermaid
-stateDiagram-v2
-    [*] --> LaunchApp: Launch App       
-    LaunchApp --> LoginScreen: Show Login/Registration Screen       
-    LoginScreen --> LoginOrRegister: Enter Credentials       
-    LoginOrRegister --> VerifyCredentials: Verify Credentials       
-    VerifyCredentials --> ValidCredentials: Valid?       
-    ValidCredentials --> MainScreen: Show Main Screen       
-    VerifyCredentials --> InvalidCredentials: Invalid?       
-    InvalidCredentials --> Error: Show Error Message
 
-    MainScreen --> RequestClinic: Request Nearest Clinic       
-    RequestClinic --> GetLocation: Get User Location       
-    GetLocation --> FetchClinic: Fetch Clinic Details       
-    FetchClinic --> ShowClinic: Show Clinic       
-
-    ShowClinic --> ChooseSpecialist: Choose Specialist       
-    ChooseSpecialist --> CheckAvailability: Check Availability       
-    CheckAvailability --> ShowAvailability: Show Availability       
-
-    ShowAvailability --> BookAppointment: Book Appointment       
-    BookAppointment --> RequestBooking: Request Booking       
-    RequestBooking --> ConfirmBooking: Confirm Booking       
-    ConfirmBooking --> ShowConfirmation: Show Confirmation       
-
-    MainScreen --> ViewAppointments: View Appointments       
-    ViewAppointments --> ChooseAppointment: Choose Appointment       
-    ChooseAppointment --> CancelAppointment: Cancel Appointment       
-    CancelAppointment --> ConfirmCancellation: Confirm Cancellation       
-    ConfirmCancellation --> ShowCancellation: Show Cancellation       
-
-    Error --> [*]       
-    ShowConfirmation --> [*]       
-    ShowCancellation --> [*]       
-```
