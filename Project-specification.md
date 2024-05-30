@@ -37,3 +37,198 @@ sequenceDiagram
 
 ## Activity Diagram
 
+## Class Diagram
+
+```mermaid
+classDiagram
+    class ViewController {
+        +imageView: UIImageView
+        +viewDidLoad(): void
+    }
+
+    class ClientController {
+        -database: DatabaseManager
+        +registerUser(login: String, passHash: String, clinicId: Int, name: String, address: String, addressCoords: String): Client
+        +getUserById(userId: Int): Client
+        +getUserByLogin(login: String): Client
+    }
+    
+    class ClinicController {
+        -database: DatabaseManager
+        +addClinic(name: String, address: String, description: String, addressCoords: String, isPediatric: Bool, isHospital: Bool): Clinic
+        +getAllClinics(): [Clinic]
+        +getClinicById(clinicId: Int): Clinic
+    }
+    
+    class AppointmentController {
+        -database: DatabaseManager
+        -appointments: [Appointment]
+        +createAppointment(clientId: Int, clinicId: Int, departmentId: Int, doctorName: String, date: Date, address: String): Int
+        +cancelAppointment(appointmentId: Int): Bool
+        +rescheduleAppointment(appointmentId: Int, newDateString: String): Bool
+        +getAppointmentById(appointmentId: Int): Appointment
+        +addAppointment(appointment: Appointment): void
+        +getAppointmentsByClientId(clientId: Int): [Appointment]
+    }
+    
+    class DepartmentController {
+        -database: DatabaseManager
+        +addDepartment(clinicId: Int, specialization: String): Department
+        +getDepartmentsByClinicId(clinicId: Int): [Department]
+        +getDepartmentById(id: Int): Department
+    }
+    
+    class Validator {
+        +CITIES: [String]
+        +isEmpty(text: String): Bool
+        +isStrongPassword(password: String): Bool
+        +passwordsMatch(password: String, confirmPassword: String): Bool
+        +containsOnlyLetters(text: String): Bool
+        +containsOnlyNumbers(text: String): Bool
+    }
+
+    ClientController "1" --> "*" DatabaseManager : uses
+    ClinicController "1" --> "*" DatabaseManager : uses
+    AppointmentController "1" --> "*" DatabaseManager : uses
+    DepartmentController "1" --> "*" DatabaseManager : uses
+
+    class DatabaseManager {
+        +shared: DatabaseManager
+        +addUser(user: Client): Int
+        +getUserById(userId: Int): Client
+        +getUserByLogin(login: String): Client
+        +addClinic(clinic: Clinic): void
+        +getAllClinics(): [Clinic]
+        +getClinicById(clinicId: Int): Clinic
+        +addAppointment(appointment: Appointment): Int
+        +deleteAppointment(appointmentId: Int): Bool
+        +rescheduleAppointment(appointmentId: Int, newDateString: String): Bool
+        +getAppointmentById(appointmentId: Int): Appointment
+        +getAppointmentsByUserId(clientId: Int): [Appointment]
+        +addDepartment(department: Department): void
+        +getDepartmentsByClinicId(clinicId: Int): [Department]
+        +getDepartmentById(id: Int): Department
+    }
+
+    class Client {
+        +id: Int
+        +login: String
+        +passHash: String
+        +clinicId: Int
+        +name: String
+        +address: String
+    }
+    
+    class Clinic {
+        +id: Int
+        +name: String
+        +address: String
+        +description: String
+        +addressCoords: String
+        +isPediatric: Bool
+        +isHospital: Bool
+    }
+
+    class Appointment {
+        +id: Int
+        +clientId: Int
+        +clinicId: Int
+        +departmentId: Int
+        +doctorName: String
+        +date: String
+    }
+
+    class Department {
+        +id: Int
+        +clinicId: Int
+        +specialization: String
+    }
+
+    class LoginRegisterViewController {
+        -isAgreed: Bool
+        -isSuccessful: Bool
+        -selectedClinic: Clinic?
+        -segmentedControl: UISegmentedControl
+        -loginTextField: UITextField
+        -passwordTextField: UITextField
+        -loginButton: UIButton
+        -agreementSwitch: UISwitch
+        -registerView: UIView
+        -registerLoginTextField: UITextField
+        -registerPasswordTextField: UITextField
+        -registerConfirmPasswordTextField: UITextField
+        -nameTextField: UITextField
+        -surnameTextField: UITextField
+        -streetTextField: UITextField
+        -houseNumberTextField: UITextField
+        -cityTextField: UITextField
+        -registerButton: UIButton
+        -selectClinicButton: UIButton
+        -clinics: [Clinic]
+        +viewDidLoad(): void
+        +updateView(): void
+        +loginButtonTapped(_ sender: UIButton): void
+        +registerButtonTapped(_ sender: UIButton): void
+        +hashPassword(_ password: String): String
+        +addressToCoords(address: String, completion: @escaping (CLLocationCoordinate2D?, Error?) -> Void): void
+        +showError(_ message: String): void
+        +prepare(for segue: UIStoryboardSegue, sender: Any?): void
+        +shouldPerformSegue(withIdentifier identifier: String, sender: Any?): Bool
+        +selectClinicTapped(_ sender: UIButton): void
+        +clinicSelected(_ clinic: Clinic): void
+    }
+
+    class ClientInfoViewController {
+        -user: Client!
+        -clinic: Clinic!
+        -departments: [Department] = []
+        -appointments: [Appointment] = []
+        +viewDidLoad(): void
+        +loadData(): void
+        +prepare(for segue: UIStoryboardSegue, sender: Any?): void
+        +shouldPerformSegue(withIdentifier identifier: String, sender: Any?): Bool
+        +displayAppointmentDetails(_ appointment: Appointment): void
+    }
+    
+    class ClinicsViewController {
+        -clinics: [Clinic] = []
+        -selectedClinic: Clinic?
+        +updateClinicDetails(with clinic: Clinic?): void
+        +chooseButtonTapped(_ sender: UIButton): void
+    }
+    
+    class ClinicsMapViewController {
+        -clinics: [Clinic] = []
+        -selectedClinic: Clinic!
+        -locationManager: CLLocationManager!
+        +parseCoordinates(from addressCoords: String): CLLocationCoordinate2D?
+        +highlightNearestClinic(to userLocation: CLLocationCoordinate2D): void
+    }
+    
+    class EditAppointmentViewController {
+        +datePicker: UIDatePicker
+        +viewDidLoad(): void
+        +datePickerChanged(_ picker: UIDatePicker): void
+        +editAppointment(_ sender: Any): void
+    }
+    
+    class CreateAppointmentViewController {
+        +appointment: Appointment
+        +departments: [Department]
+        +viewDidLoad(): void
+        +setupTableView(): void
+        +chooseDepartment(_ sender: Any): void
+        +newAppointment(_ sender: Any): void
+        +datePickerChanged(_ picker: UIDatePicker): void
+        +showError(_ message: String): void
+    }
+
+    ViewController <|-- LoginRegisterViewController
+    LoginRegisterViewController <-- ClientInfoViewController
+    LoginRegisterViewController <-- ClinicsViewController
+    LoginRegisterViewController <-- ClinicsMapViewController
+    ClientInfoViewController <-- EditAppointmentViewController
+    ClientInfoViewController <-- CreateAppointmentViewController
+    ClinicsViewController <-- ClinicsMapViewController
+    ClinicsViewController <-- ClientInfoViewController
+```
