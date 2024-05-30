@@ -249,3 +249,7 @@ classDiagram
 
 ## Component diagram
 <img width="640" alt="Снимок экрана 2024-05-30 в 16 14 00" src="https://github.com/fpmi-tp2024/tpmp-gpd-lab10-hryakopluxi/assets/60287872/cfb7ed72-d000-433d-9057-012174756d90">
+
+## Deployment diagram
+<img width="356" alt="Снимок экрана 2024-05-30 231910" src="https://github.com/fpmi-tp2024/tpmp-gpd-lab10-hryakopluxi/assets/60287872/c84d5a51-65c3-49cb-b51e-4360fb2589db">
+
