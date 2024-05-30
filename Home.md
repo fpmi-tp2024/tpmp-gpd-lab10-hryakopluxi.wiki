@@ -15,6 +15,7 @@ Main features:
 - [Additional specification](https://github.com/fpmi-tp2024/tpmp-gpd-lab10-hryakopluxi/wiki/Additional-specification)
 - [Database scheme](https://github.com/fpmi-tp2024/tpmp-gpd-lab10-hryakopluxi/wiki/Database-scheme)
 - [Project presentation](https://github.com/fpmi-tp2024/tpmp-gpd-lab10-hryakopluxi/wiki/Project-presentation)
+- [Project interface](https://github.com/fpmi-tp2024/tpmp-gpd-lab10-hryakopluxi/wiki/Project-interface)
 
 ### GitHub Repository
 - [GitHub Pages](https://fpmi-tp2024.github.io/tpmp-gpd-lab10-hryakopluxi/)
