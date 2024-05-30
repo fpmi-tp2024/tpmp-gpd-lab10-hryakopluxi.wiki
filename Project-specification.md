@@ -36,6 +36,20 @@ sequenceDiagram
 ```
 
 ## Activity Diagram
+```mermaid
+graph TD;
+    A[Start] --> B[Login/Register]
+    B --> |Login| C[Enter Username & Password]
+    B --> |Register| D[Enter Username, Password, Name, Surname, Address]
+    C --> E{Login Successful?}
+    D --> E
+    E -->|Yes| F[Main Menu]
+    E -->|No| B
+    F --> G[View Clinic Information]
+    F --> H[Schedule Appointment]
+    F --> J[Cancel Appointment]
+   
+```
 
 ## Class Diagram
 
